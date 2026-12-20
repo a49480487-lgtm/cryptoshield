@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1425">
+<title>CryptoShield</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="auth-screen" id="authScreen">
+  <section class="auth-card" aria-labelledby="authTitle">
+    <a class="auth-brand" href="#" aria-label="CryptoShield">Crypto<span>Shield</span></a>
+    <h1 id="authTitle">Welcome back</h1>
+    <p class="auth-lead" id="authLead">Sign in to continue to your secure workspace.</p>
+    <form id="authForm">
+      <div class="auth-field hidden" id="authNameRow">
+        <label for="authName">Name</label>
+        <input id="authName" name="name" type="text" autocomplete="name" maxlength="80">
+      </div>
+      <div class="auth-field">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" name="email" type="email" autocomplete="username" maxlength="254" required>
+      </div>
+      <div class="auth-field">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+      </div>
+      <button class="auth-submit" id="authSubmit" type="submit">Log in</button>
+    </form>
+    <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+    <p class="auth-security-note">Your password is securely hashed and never stored as plain text.</p>
+    <p class="auth-switch"><span id="authSwitchPrompt">New to CryptoShield?</span><button id="authSwitchButton" type="button">Create an account</button></p>
+  </section>
+</main>
+<div id="appShell" class="hidden">
+<aside class="sidebar">
+  <button class="brand-avatar" id="avatarButton" type="button" aria-label="Change profile picture" title="Change profile picture">
+    <span id="avatarInitial">U</span>
+    <img id="avatarImage" class="hidden" alt="">
+  </button>
+  <input id="avatarFile" class="hidden" type="file" accept="image/png,image/jpeg,image/webp">
+
+  <nav class="nav-list" aria-label="Main navigation">
+    <button class="nav-item active" data-p="dash">
+      <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg><span>Home</span>
+    </button>
+    <button class="nav-item" data-p="encrypt">
+      <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span>Encrypt</span>
+    </button>
+    <button class="nav-item" data-p="decrypt">
+      <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v3"/></svg><span>Decrypt</span>
+    </button>
+    <button class="nav-item" data-p="ai">
+      <svg viewBox="0 0 24 24"><path d="M12 3v18M8 5a3 3 0 0 0-3 3v1a3 3 0 0 0 0 6v1a3 3 0 0 0 3 3m8-14a3 3 0 0 1 3 3v1a3 3 0 0 1 0 6v1a3 3 0 0 1-3 3M8 9h2m4 0h2M8 15h2m4 0h2"/></svg><span>AI Security</span>
+    </button>
+    <button class="nav-item" data-p="hist">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg><span>History</span>
+    </button>
+    <button class="nav-item" data-p="awareness">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg><span>Awareness</span>
+    </button>
+    <button class="nav-item" data-p="settings">
+      <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg><span>Settings</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="account-details"><strong id="accountName"></strong><small id="accountEmail"></small></div>
+    <button id="logoutButton" type="button">Sign out</button>
+  </div>
+</aside>
+
+<main class="main-content">
+  <section class="page active" id="dash">
+    <header class="welcome-banner"><h1 id="welcomeHeading">Welcome to CryptoShield</h1><p id="welcomeSubtitle">Encrypt your data and check suspicious messages with AI.</p></header>
+
+    <section class="demo-card" aria-labelledby="demoTitle">
+      <h2 id="demoTitle">Watch your message turn into a secret</h2>
+      <label for="demoInput">Type anything in English</label>
+      <input id="demoInput" type="text" value="HELLO ABDULLAH" autocomplete="off">
+      <p class="demo-label">Original</p><div id="demoOriginal" class="demo-letters" aria-label="Original message"></div>
+      <p class="demo-label encrypted-label">Encrypted</p><div id="demoEncrypted" class="demo-letters encrypted-letters" aria-label="Encrypted message"></div>
+      <label class="shift-label" for="demoShift">Shift the key: <span id="demoShiftValue">3</span></label>
+      <input id="demoShift" class="shift-slider" type="range" min="0" max="25" value="3">
+      <p class="demo-disclaimer">Live demo using the Caesar cipher. For learning only, not secure.</p>
+    </section>
+
+    <section class="algorithms-card" aria-labelledby="algorithmsTitle">
+      <h2 id="algorithmsTitle">Meet your algorithms</h2>
+      <p>Tap a card to flip it.</p>
+      <div class="algorithm-grid">
+        <button class="algorithm-card" type="button" onclick="flipAlgorithm(this)" aria-label="Caesar algorithm details">
+          <span class="algorithm-card-inner"><span class="algorithm-front"><strong>Caesar</strong><small>Classic cipher</small></span><span class="algorithm-back"><strong>Caesar cipher</strong><small>Shifts each letter by a fixed number. Easy to learn, but not secure.</small></span></span>
+        </button>
+        <button class="algorithm-card" type="button" onclick="flipAlgorithm(this)" aria-label="AES-GCM algorithm details">
+          <span class="algorithm-card-inner"><span class="algorithm-front"><strong>AES-GCM</strong><small>Symmetric</small></span><span class="algorithm-back"><strong>AES-GCM</strong><small>Uses one secret key for encryption and decryption. Detects tampering.</small></span></span>
+        </button>
+        <button class="algorithm-card" type="button" onclick="flipAlgorithm(this)" aria-label="Playfair algorithm details">
+          <span class="algorithm-card-inner"><span class="algorithm-front"><strong>Playfair</strong><small>Digraph cipher</small></span><span class="algorithm-back"><strong>Playfair</strong><small>Encrypts letter pairs using a 5×5 key square. I and J share a cell.</small></span></span>
+        </button>
+        <button class="algorithm-card" type="button" onclick="flipAlgorithm(this)" aria-label="Vigenère algorithm details">
+          <span class="algorithm-card-inner"><span class="algorithm-front"><strong>Vigenère</strong><small>Repeating key</small></span><span class="algorithm-back"><strong>Vigenère</strong><small>Shifts each letter by the matching letter in a repeating keyword.</small></span></span>
+        </button>
+        <button class="algorithm-card" type="button" onclick="flipAlgorithm(this)" aria-label="RSA-OAEP algorithm details">
+          <span class="algorithm-card-inner"><span class="algorithm-front"><strong>RSA-OAEP</strong><small>Public key</small></span><span class="algorithm-back"><strong>RSA-OAEP</strong><small>Encrypt with a public key and decrypt with its matching private key. For short messages.</small></span></span>
+        </button>
+        <button class="algorithm-card" type="button" onclick="flipAlgorithm(this)" aria-label="SHA-256 algorithm details">
+          <span class="algorithm-card-inner"><span class="algorithm-front"><strong>SHA-256</strong><small>Hashing</small></span><span class="algorithm-back"><strong>SHA-256</strong><small>Creates a one-way 256-bit fingerprint to check integrity; it cannot be decrypted.</small></span></span>
+        </button>
+      </div>
+    </section>
+
+    <div class="shortcut-grid">
+      <button class="shortcut-card" type="button" onclick="show('encrypt')"><span class="shortcut-icon">▣</span><strong>Encrypt</strong><small>Protect a message with your chosen algorithm.</small></button>
+      <button class="shortcut-card" type="button" onclick="show('decrypt')"><span class="shortcut-icon">♧</span><strong>Decrypt</strong><small>Get your original message back with the right key.</small></button>
+      <button class="shortcut-card shortcut-ai" type="button" onclick="show('ai')"><span class="shortcut-icon">⬡</span><strong>AI Security</strong><small>Check a suspicious message for phishing signs.</small></button>
+    </div>
+    <div class="dashboard-stats">
+      <span>Messages analyzed <strong id="s-analyzed">0</strong></span>
+      <span>Suspicious messages <strong id="s-phish">0</strong></span>
+      <span>Total operations <strong id="s-total">0</strong></span>
+      <span id="s-counts">No operations yet.</span>
+    </div>
+  </section>
+
+  <section class="page" id="studio">
+    <div class="page-heading"><p class="eyebrow">SECURE WORKSPACE</p><h1 id="studioTitle">Encrypt your data</h1><p class="page-lead" id="studioLead">Choose an algorithm and turn your message into protected data.</p></div>
+    <div class="mode-switch"><button id="modeEncrypt" class="mode-option active" onclick="show('encrypt')">Encrypt</button><button id="modeDecrypt" class="mode-option" onclick="show('decrypt')">Decrypt</button></div>
+    <div class="algorithm-tabs">
+      <div class="classic-picker">
+        <button id="classicButton" class="tab active" type="button" aria-expanded="false" aria-controls="classicMenu">Classic <span aria-hidden="true">▾</span></button>
+        <div id="classicMenu" class="classic-menu hidden" role="group" aria-label="Choose a classic cipher">
+          <button class="classic-option" type="button" data-classic-algo="caesar" aria-pressed="true">Caesar Cipher</button>
+          <button class="classic-option" type="button" data-classic-algo="playfair" aria-pressed="false">Playfair</button>
+          <button class="classic-option" type="button" data-classic-algo="vigenere" aria-pressed="false">Vigenère</button>
+        </div>
+      </div>
+      <button class="tab" data-a="aes">AES-GCM</button><button class="tab" data-a="rsa">RSA</button><button class="tab" data-a="sha">SHA-256</button>
+    </div>
+    <div class="workspace-grid">
+      <article class="panel input-panel">
+        <div class="panel-heading"><span class="step-number">01</span><div><h2 id="inputHeading">Plaintext</h2><p>Enter the text you want to process.</p></div></div>
+        <textarea id="inp" placeholder="Type or paste your message here..." spellcheck="false"></textarea>
+        <div id="keyRow" class="field-row"><label id="keyLabel" for="key">Caesar shift key</label><input id="key" type="text" value="3"></div>
+        <div id="expRow" class="field-row hidden"><label for="exp">Expected SHA-256 hash</label><input id="exp" placeholder="Paste the 64-character hash to verify"></div>
+        <div id="rsaKeys" class="rsa-key-fields hidden">
+          <div class="field-row"><label for="publicKey">RSA Public Key (shareable)</label><textarea id="publicKey" rows="4" placeholder="Generate a key pair or paste a PEM public key"></textarea></div>
+          <div class="field-row"><label for="privateKey">RSA Private Key (keep secret)</label><textarea id="privateKey" rows="4" placeholder="Generate a key pair or paste its matching PEM private key"></textarea></div>
+          <button class="secondary-button" id="generateKeys" type="button">Generate RSA key pair</button>
+        </div>
+        <p class="inline-hint" id="hint"></p>
+        <div class="button-row"><button class="primary-button" id="b1">Encrypt</button><button class="secondary-button" id="b2">Decrypt</button></div>
+      </article>
+      <article class="panel output-panel">
+        <div class="panel-heading"><span class="step-number cyan-step">02</span><div><h2 id="outputHeading">Ciphertext</h2><p>Processed output appears here.</p></div></div>
+        <div class="out" id="out" aria-live="polite">Your result will appear here.</div>
+        <details id="cryptoSteps" class="crypto-steps hidden">
+          <summary id="cryptoStepsTitle">Show operation steps</summary>
+          <div id="cryptoStepsContent"></div>
+        </details>
+        <button class="secondary-button copy-button" onclick="useOut()">Use result as input <span>↙</span></button>
+      </article>
+    </div>
+    <article class="panel file-panel">
+      <div class="panel-heading"><span class="step-number">03</span><div><h2>Encrypt or decrypt a file</h2><p>AES-256-GCM protects file contents and detects tampering.</p></div></div>
+      <div class="field-row file-select-row"><label for="fileInput">Choose a file</label><input id="fileInput" type="file"></div>
+      <div class="field-row"><label for="filePassword">AES password</label><input id="filePassword" type="password" autocomplete="new-password" placeholder="Enter a password, e.g. 12345"></div>
+      <p class="inline-hint">Use the same password to decrypt. Encrypted files use the .cshield extension.</p>
+      <div class="button-row"><button class="primary-button" id="encryptFile">Encrypt file</button><button class="secondary-button" id="decryptFile">Decrypt file</button></div>
+      <p class="inline-hint" id="fileStatus" aria-live="polite"></p>
+    </article>
+    <div class="security-note"><span>ⓘ</span><p>AES passwords derive a fresh encryption key for each operation. RSA private keys are shown in this demo for learning; do not use this app to protect sensitive real-world data.</p></div>
+  </section>
+
+  <section class="page" id="ai">
+    <div class="page-heading"><p class="eyebrow">AI-POWERED PROTECTION</p><h1>AI Security Analyzer</h1><p class="page-lead">Check a message for common phishing signals.</p></div>
+    <div class="workspace-grid">
+      <article class="panel ai-input-panel"><div class="panel-heading"><span class="step-number purple-step">01</span><div><h2>Paste a suspicious message or link</h2><p>The real app sends this text to Gemini. Do not include private data.</p></div></div><textarea id="msg" placeholder="Paste it here..." spellcheck="false"></textarea><div class="button-row"><button class="primary-button" onclick="analyze()">Analyze</button><button class="secondary-button" onclick="clearAi()">Clear</button></div></article>
+      <article class="panel hidden" id="aiResultPanel"><div class="panel-heading"><span class="step-number purple-step">02</span><div><h2>Analysis result</h2><p>Review the label and detected indicators.</p></div></div><div id="aiRes" class="analysis-result" aria-live="polite">No result yet. Enter a message to begin.</div></article>
+    </div>
+    <div class="security-note"><span>ⓘ</span><p>This model is a demonstration and may make mistakes. Do not rely on it as the only security check.</p></div>
+  </section>
+
+  <section class="page" id="awareness">
+    <div class="page-heading"><p class="eyebrow">SECURITY AWARENESS</p><h1>Spot the warning signs</h1><p class="page-lead">Learn the common patterns used in phishing messages.</p></div>
+    <div class="awareness-grid">
+      <article class="panel"><h2>Urgency and threats</h2><p>“Your account will close today” is designed to make you act without checking.</p></article>
+      <article class="panel"><h2>Requests for secrets</h2><p>No legitimate support team should ask for passwords, OTP codes, or card PINs.</p></article>
+      <article class="panel"><h2>Unexpected links</h2><p>Hover over links and verify the real domain. Shorteners and look-alike domains are red flags.</p></article>
+    </div>
+    <article class="panel quiz-panel">
+      <h2>Quick check</h2>
+      <p id="quizQuestion">An email says you won a prize and asks for your bank password. What should you do?</p>
+      <div class="button-row">
+        <button class="secondary-button quiz-answer" type="button" data-answer="safe">Reply with your password</button>
+        <button class="primary-button quiz-answer" type="button" data-answer="correct">Never share it; verify through the official site</button>
+      </div>
+      <p id="quizStatus" class="inline-hint" aria-live="polite"></p>
+    </article>
+  </section>
+
+  <section class="page" id="hist">
+    <div class="page-heading"><h1>History</h1><p class="page-lead">Recent encryption and analysis operations.</p><button class="secondary-button" id="exportReport" type="button">Export CSV report</button></div>
+    <article class="panel history-panel"><div class="table-wrap"><table><thead><tr><th>Operation</th><th>Method</th><th>Time</th></tr></thead><tbody id="hbody"></tbody></table></div></article>
+  </section>
+
+  <section class="page" id="settings">
+    <div class="page-heading"><p class="eyebrow">PREFERENCES &amp; INFORMATION</p><h1>Settings</h1><p class="page-lead">Security details for this CryptoShield session.</p></div>
+    <div class="settings-list">
+      <div class="settings-row"><div><strong>Default algorithm</strong><small>Choose an algorithm for the current workspace.</small></div><select id="defaultAlgorithm" aria-label="Default algorithm"><optgroup label="Classic"><option value="caesar" selected>Caesar</option><option value="playfair">Playfair</option><option value="vigenere">Vigenère</option></optgroup><optgroup label="Other algorithms"><option value="aes">AES-GCM</option><option value="rsa">RSA-OAEP</option><option value="sha">SHA-256</option></optgroup></select></div>
+      <div class="settings-row"><div><strong>Profile picture</strong><small>Upload a PNG, JPEG, or WebP image up to 2 MB.</small></div><div class="settings-actions"><span id="avatarStatus" class="settings-info" role="status" aria-live="polite"></span><button id="uploadAvatarButton" class="upload-avatar-button" type="button">Upload photo</button></div></div>
+      <div class="settings-row"><div><strong>Save operation history</strong><small>History is saved to your account and stays available after server restarts.</small></div><span class="settings-info">Account-specific</span></div>
+      <div class="settings-row"><div><strong>Operation history</strong><small>Remove all operations saved for your account.</small></div><div class="settings-actions"><span id="historyClearStatus" class="settings-info" role="status" aria-live="polite"></span><button id="clearHistory" class="clear-history-button" type="button" onclick="clearOperationHistory()">Clear history</button></div></div>
+      <div class="settings-row"><div><strong>Security information</strong><small>AES-GCM, RSA-OAEP, SHA-256, Playfair, Vigenère and the demo Caesar cipher are available. The classical ciphers are for learning, not modern security.</small></div><span class="settings-info">CryptoShield</span></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let algo = 'caesar';
+let currentMode = 'encrypt';
+let authMode = 'login';
+
+function setAuthStatus(message, isError) {
+  const status = $('authStatus');
+  status.textContent = message;
+  status.classList.toggle('error-text', Boolean(isError));
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const registering = mode === 'register';
+  $('authTitle').textContent = registering ? 'Create your account' : 'Welcome back';
+  $('authLead').textContent = registering
+    ? 'Create an account to keep your workspace personalized.'
+    : 'Sign in to continue to your secure workspace.';
+  $('authNameRow').classList.toggle('hidden', !registering);
+  $('authName').required = registering;
+  $('authPassword').autocomplete = registering ? 'new-password' : 'current-password';
+  $('authSubmit').textContent = registering ? 'Create account' : 'Log in';
+  $('authSwitchPrompt').textContent = registering ? 'Already have an account?' : 'New to CryptoShield?';
+  $('authSwitchButton').textContent = registering ? 'Log in' : 'Create an account';
+  setAuthStatus('', false);
+}
+
+function showAuth() {
+  $('appShell').classList.add('hidden');
+  $('authScreen').classList.remove('hidden');
+  setAuthMode('login');
+}
+
+function renderAvatar(user) {
+  const name = (user.name || '').trim();
+  const initial = Array.from(name)[0] || 'U';
+  const image = $('avatarImage');
+  $('avatarInitial').textContent = initial.toLocaleUpperCase();
+  $('avatarButton').setAttribute('aria-label', 'Change profile picture for ' + (name || 'your account'));
+  image.onload = () => {
+    image.classList.remove('hidden');
+    $('avatarInitial').classList.add('hidden');
+  };
+  image.onerror = () => {
+    image.classList.add('hidden');
+    $('avatarInitial').classList.remove('hidden');
+  };
+  if (user.avatar_url) {
+    image.src = user.avatar_url + '?v=' + Date.now();
+  } else {
+    image.removeAttribute('src');
+    image.classList.add('hidden');
+    $('avatarInitial').classList.remove('hidden');
+  }
+}
+
+function showApp(user) {
+  $('authScreen').classList.add('hidden');
+  $('appShell').classList.remove('hidden');
+  $('accountName').textContent = user.name;
+  $('accountEmail').textContent = user.email;
+  $('welcomeHeading').textContent = 'Welcome back, ' + user.name + '!';
+  $('welcomeSubtitle').textContent = 'Encrypt your data and check suspicious messages with AI.';
+  renderAvatar(user);
+  $('authPassword').value = '';
+  loadStats();
+}
+
+async function initializeAuth() {
+  try {
+    const response = await fetch('/api/auth/me');
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Could not verify your session.');
+    if (data.authenticated) showApp(data.user);
+    else showAuth();
+  } catch (error) {
+    showAuth();
+    setAuthStatus('Could not connect to CryptoShield. Check that the server is running.', true);
+  }
+}
+
+$('authSwitchButton').addEventListener('click', () => {
+  setAuthMode(authMode === 'login' ? 'register' : 'login');
+});
+
+$('authForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = $('authSubmit');
+  const payload = {
+    email: $('authEmail').value,
+    password: $('authPassword').value
+  };
+  if (authMode === 'register') payload.name = $('authName').value;
+  button.disabled = true;
+  setAuthStatus(authMode === 'register' ? 'Creating your account...' : 'Signing you in...', false);
+  try {
+    const response = await fetch('/api/auth/' + authMode, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Authentication failed.');
+    showApp(data.user);
+  } catch (error) {
+    setAuthStatus(error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$('logoutButton').addEventListener('click', async () => {
+  const button = $('logoutButton');
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/auth/logout', {method: 'POST'});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Could not sign out.');
+    showAuth();
+    setAuthStatus('You have been signed out.', false);
+  } catch (error) {
+    $('accountEmail').textContent = 'Error: ' + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function chooseAvatar() {
+  $('avatarFile').click();
+}
+
+$('avatarButton').addEventListener('click', chooseAvatar);
+$('uploadAvatarButton').addEventListener('click', chooseAvatar);
+$('avatarFile').addEventListener('change', async () => {
+  const file = $('avatarFile').files[0];
+  if (!file) return;
+  const status = $('avatarStatus');
+  const uploadButton = $('uploadAvatarButton');
+  if (file.size > 2 * 1024 * 1024) {
+    status.textContent = 'Choose an image no larger than 2 MB.';
+    return;
+  }
+
+  const form = new FormData();
+  form.append('avatar', file);
+  uploadButton.disabled = true;
+  $('avatarButton').disabled = true;
+  status.textContent = 'Uploading photo...';
+  try {
+    const response = await fetch('/api/auth/avatar', {method: 'POST', body: form});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'The profile picture could not be uploaded.');
+    renderAvatar({name: $('accountName').textContent, avatar_url: data.avatar_url});
+    status.textContent = 'Profile picture updated.';
+  } catch (error) {
+    status.textContent = 'Error: ' + error.message;
+  } finally {
+    uploadButton.disabled = false;
+    $('avatarButton').disabled = false;
+    $('avatarFile').value = '';
+  }
+});
+
+function show(page, mode) {
+  const target = page === 'encrypt' || page === 'decrypt' ? 'studio' : page;
+  if (page === 'encrypt' || page === 'decrypt') currentMode = page;
+  if (mode) currentMode = mode;
+  document.querySelectorAll('.page').forEach(section => section.classList.toggle('active', section.id === target));
+  document.querySelectorAll('.nav-item').forEach(button => button.classList.toggle('active', button.dataset.p === (target === 'studio' ? currentMode : target)));
+  if (target === 'studio') {
+    $('studioTitle').textContent = currentMode === 'encrypt' ? 'Encrypt your data' : 'Decrypt your data';
+    $('studioLead').textContent = currentMode === 'encrypt' ? 'Choose an algorithm and turn your message into protected data.' : 'Choose an algorithm and restore your original message.';
+    $('inputHeading').textContent = currentMode === 'encrypt' ? 'Plaintext' : 'Ciphertext';
+    $('outputHeading').textContent = currentMode === 'encrypt' ? 'Ciphertext' : 'Plaintext';
+    $('modeEncrypt').classList.toggle('active', currentMode === 'encrypt');
+    $('modeDecrypt').classList.toggle('active', currentMode === 'decrypt');
+    $('b1').classList.toggle('hidden', currentMode !== 'encrypt');
+    $('b2').classList.toggle('hidden', currentMode !== 'decrypt');
+    $('encryptFile').classList.toggle('hidden', currentMode !== 'encrypt');
+    $('decryptFile').classList.toggle('hidden', currentMode !== 'decrypt');
+  }
+  if (target === 'dash') loadStats();
+  if (target === 'hist') loadHistory();
+}
+
+document.querySelectorAll('.nav-item').forEach(button => button.addEventListener('click', () => show(button.dataset.p)));
+
+function flipAlgorithm(card) {
+  const flipped = card.classList.toggle('flipped');
+  card.setAttribute('aria-pressed', String(flipped));
+}
+
+function renderDemo() {
+  const message = $('demoInput').value;
+  const shift = Number($('demoShift').value);
+  $('demoShiftValue').textContent = shift;
+  const original = $('demoOriginal');
+  const encrypted = $('demoEncrypted');
+  original.textContent = '';
+  encrypted.textContent = '';
+  Array.from(message).forEach(character => {
+    if (character === ' ') {
+      original.appendChild(document.createElement('span')).className = 'letter-space';
+      encrypted.appendChild(document.createElement('span')).className = 'letter-space';
+      return;
+    }
+    const upper = character.toUpperCase();
+    const code = upper.charCodeAt(0);
+    const cipher = code >= 65 && code <= 90 ? String.fromCharCode((code - 65 + shift) % 26 + 65) : upper;
+    const originalTile = document.createElement('span');
+    originalTile.className = 'letter-tile';
+    originalTile.textContent = upper;
+    original.appendChild(originalTile);
+    const encryptedTile = document.createElement('span');
+    encryptedTile.className = 'letter-tile';
+    encryptedTile.textContent = cipher;
+    encrypted.appendChild(encryptedTile);
+  });
+}
+
+$('demoInput').addEventListener('input', renderDemo);
+$('demoShift').addEventListener('input', renderDemo);
+
+const classicAlgorithms = ['caesar', 'playfair', 'vigenere'];
+
+function updateActiveAlgorithmTab() {
+  const activeTab = classicAlgorithms.includes(algo) ? 'classic' : algo;
+  document.querySelectorAll('.tab').forEach(tab => tab.classList.toggle('active', tab.dataset.a === activeTab));
+}
+
+function setAlgo(selected) {
+  const previous = algo;
+  algo = selected;
+  updateActiveAlgorithmTab();
+  document.querySelectorAll('.classic-option').forEach(option => {
+    option.setAttribute('aria-pressed', String(option.dataset.classicAlgo === selected));
+  });
+  closeClassicMenu();
+  $('keyRow').classList.toggle('hidden', !['caesar', 'aes', 'playfair', 'vigenere'].includes(selected));
+  $('key').type = selected === 'aes' ? 'password' : 'text';
+  const keyLabels = {
+    caesar: 'Caesar shift key',
+    aes: 'AES password',
+    playfair: 'Playfair keyword',
+    vigenere: 'Vigenère keyword'
+  };
+  $('keyLabel').textContent = keyLabels[selected] || 'Key';
+  $('key').placeholder =
+    selected === 'aes' ? 'Enter an AES password' :
+    selected === 'playfair' ? 'Enter a keyword using English letters' :
+    selected === 'vigenere' ? 'Enter a keyword using English letters' : '';
+  if (selected !== previous) $('key').value = selected === 'caesar' ? '3' : '';
+  $('expRow').classList.toggle('hidden', selected !== 'sha');
+  $('rsaKeys').classList.toggle('hidden', selected !== 'rsa');
+  $('b1').textContent = selected === 'sha' ? 'Generate hash' : 'Encrypt';
+  $('b2').textContent = selected === 'sha' ? 'Verify hash' : 'Decrypt';
+  $('out').textContent = 'Your result will appear here.';
+  $('out').classList.remove('error-text');
+  renderCryptoSteps(null);
+  $('hint').textContent =
+    selected === 'aes' ? 'AES-256-GCM uses a fresh salt and nonce. Keep your password to decrypt; output is hexadecimal.' :
+    selected === 'playfair' ? 'Uses English letters only; removes spaces and punctuation, and combines J with I. Fillers may remain after decryption.' :
+    selected === 'vigenere' ? 'Uses a repeating English-letter key. Spaces and punctuation remain unchanged.' :
+    selected === 'rsa' ? 'Generate or paste a key pair. Encrypt with a public key; decrypt with its matching private key. RSA accepts short text only.' :
+    selected === 'sha' ? 'Generate a fingerprint, then verify by entering it above.' : '';
+}
+
+function closeClassicMenu() {
+  $('classicMenu').classList.add('hidden');
+  $('classicButton').setAttribute('aria-expanded', 'false');
+}
+
+$('classicButton').addEventListener('click', event => {
+  event.stopPropagation();
+  const isOpening = $('classicMenu').classList.contains('hidden');
+  $('classicMenu').classList.toggle('hidden', !isOpening);
+  $('classicButton').setAttribute('aria-expanded', String(isOpening));
+  if (isOpening) {
+    document.querySelectorAll('.tab').forEach(tab => tab.classList.toggle('active', tab === $('classicButton')));
+  } else {
+    updateActiveAlgorithmTab();
+  }
+});
+$('classicMenu').addEventListener('click', event => {
+  const option = event.target.closest('[data-classic-algo]');
+  if (option) setAlgo(option.dataset.classicAlgo);
+});
+document.querySelectorAll('.tab:not(#classicButton)').forEach(tab => {
+  tab.addEventListener('click', () => setAlgo(tab.dataset.a));
+});
+document.addEventListener('click', event => {
+  if (!$('classicMenu').classList.contains('hidden') && !event.target.closest('.classic-picker')) {
+    closeClassicMenu();
+    updateActiveAlgorithmTab();
+  }
+});
+function useOut() {
+  const output = $('out').textContent;
+  if (output && output !== 'Your result will appear here.' && !output.startsWith('Error:')) $('inp').value = output;
+}
+
+function renderCryptoSteps(steps) {
+  const panel = $('cryptoSteps');
+  const content = $('cryptoStepsContent');
+  content.textContent = '';
+  panel.classList.toggle('hidden', !steps);
+  if (!steps) return;
+
+  $('cryptoStepsTitle').textContent = steps.title || 'Show operation steps';
+  if (steps.matrix && steps.matrix.length) {
+    const heading = document.createElement('h3');
+    heading.textContent = '5×5 key matrix';
+    const matrix = document.createElement('pre');
+    matrix.textContent = steps.matrix.join('\n');
+    content.append(heading, matrix);
+  }
+  if (steps.operations && steps.operations.length) {
+    const list = document.createElement('ol');
+    steps.operations.forEach(operation => {
+      const item = document.createElement('li');
+      item.textContent = operation;
+      list.appendChild(item);
+    });
+    content.appendChild(list);
+  }
+  if (steps.note) {
+    const note = document.createElement('p');
+    note.className = 'crypto-steps-note';
+    note.textContent = steps.note;
+    content.appendChild(note);
+  }
+}
+
+async function run(action) {
+  const body = {algo, action, text: $('inp').value, key: $('key').value, expected: $('exp').value};
+  if (algo === 'rsa') {
+    body.public_key = $('publicKey').value;
+    body.private_key = $('privateKey').value;
+    const requiredKey = action === 'encrypt' ? body.public_key : body.private_key;
+    if (!requiredKey.trim()) {
+      $('out').textContent = 'Error: Generate a key pair or enter the matching RSA key first.';
+      $('out').classList.add('error-text');
+      renderCryptoSteps(null);
+      return;
+    }
+  }
+  const output = $('out');
+  try {
+    const response = await fetch('/api/crypto', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    const data = await response.json();
+    output.textContent = data.error ? 'Error: ' + data.error : data.result;
+    output.classList.toggle('error-text', !response.ok);
+    renderCryptoSteps(response.ok ? data.steps : null);
+  } catch (error) {
+    output.textContent = 'Error: Could not connect to CryptoShield. Check that the server is running.';
+    output.classList.add('error-text');
+    renderCryptoSteps(null);
+  }
+}
+
+$('b1').addEventListener('click', () => run('encrypt'));
+$('b2').addEventListener('click', () => run('decrypt'));
+
+$('generateKeys').addEventListener('click', async () => {
+  const button = $('generateKeys');
+  button.disabled = true;
+  $('hint').textContent = 'Generating a new RSA-2048 key pair...';
+  try {
+    const response = await fetch('/api/rsa/keys', {method: 'POST'});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Could not generate RSA keys.');
+    $('publicKey').value = data.public_key;
+    $('privateKey').value = data.private_key;
+    $('hint').textContent = 'Key pair generated. Keep the private key secret; use the matching pair.';
+  } catch (error) {
+    $('hint').textContent = 'Error: ' + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function processFile(action) {
+  const file = $('fileInput').files[0];
+  const password = $('filePassword').value;
+  const status = $('fileStatus');
+  if (!file || !password) {
+    status.textContent = 'Choose a file and enter an AES password first.';
+    status.classList.add('error-text');
+    return;
+  }
+  if (file.size > 25 * 1024 * 1024) {
+    status.textContent = 'Files must be 25 MB or smaller.';
+    status.classList.add('error-text');
+    return;
+  }
+  const form = new FormData();
+  form.append('file', file);
+  form.append('password', password);
+  form.append('action', action);
+  status.classList.remove('error-text');
+  status.textContent = action === 'encrypt' ? 'Encrypting file...' : 'Decrypting and verifying file...';
+  $('encryptFile').disabled = true;
+  $('decryptFile').disabled = true;
+  try {
+    const response = await fetch('/api/crypto/file', {method: 'POST', body: form});
+    if (!response.ok) {
+      const data = await response.json();
+      throw new Error(data.error || 'File operation failed.');
+    }
+    const blob = await response.blob();
+    const disposition = response.headers.get('Content-Disposition') || '';
+    const match = disposition.match(/filename="?([^";]+)"?/i);
+    const filename = match ? match[1] : (action === 'encrypt' ? file.name + '.cshield' : file.name.replace(/\.cshield$/i, ''));
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = 'Done: ' + filename;
+  } catch (error) {
+    status.textContent = 'Error: ' + error.message;
+    status.classList.add('error-text');
+  } finally {
+    $('encryptFile').disabled = false;
+    $('decryptFile').disabled = false;
+  }
+}
+
+$('encryptFile').addEventListener('click', () => processFile('encrypt'));
+$('decryptFile').addEventListener('click', () => processFile('decrypt'));
+
+async function analyze() {
+  const box = $('aiRes');
+  $('aiResultPanel').classList.remove('hidden');
+  try {
+    const response = await fetch('/api/analyze', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text: $('msg').value})});
+    const data = await response.json();
+    box.textContent = '';
+    if (!response.ok || data.error) {
+      box.className = 'analysis-result error-text';
+      box.textContent = data.error || 'Analysis failed. Please try again.';
+      return;
+    }
+    box.className = 'analysis-result';
+    const heading = document.createElement('div');
+    heading.className = 'res ' + (data.label === 'Phishing' ? 'bad' : 'ok');
+    heading.textContent = data.label + ' · ' + data.risk_level + ' risk · ' + data.probability + '% phishing probability · ' + data.source;
+    box.appendChild(heading);
+    if (data.url_reputation && data.url_reputation.length) {
+      const urlTitle = document.createElement('p');
+      urlTitle.className = 'indicator-title';
+      urlTitle.textContent = 'Link reputation';
+      box.appendChild(urlTitle);
+      const urls = document.createElement('ul');
+      urls.className = 'indicators';
+      data.url_reputation.forEach(item => {
+        const entry = document.createElement('li');
+        entry.textContent = item.status + ' · ' + item.source + ' · ' + item.url;
+        urls.appendChild(entry);
+      });
+      box.appendChild(urls);
+    }
+    const label = document.createElement('p');
+    label.className = 'indicator-title';
+    label.textContent = 'Detected indicators';
+    box.appendChild(label);
+    const list = document.createElement('ul');
+    list.className = 'indicators';
+    (data.indicators.length ? data.indicators : ['No obvious indicators found']).forEach(item => {
+      const entry = document.createElement('li');
+      entry.textContent = item;
+      list.appendChild(entry);
+    });
+    box.appendChild(list);
+    const disclaimer = document.createElement('p');
+    disclaimer.className = 'disclaimer';
+    disclaimer.textContent = 'This result is not definitive. Always verify the source.';
+    box.appendChild(disclaimer);
+  } catch (error) {
+    box.className = 'analysis-result error-text';
+    box.textContent = 'Error: Could not connect to CryptoShield. Check that the server is running.';
+  }
+}
+
+function clearAi() {
+  $('msg').value = '';
+  $('aiRes').className = 'analysis-result';
+  $('aiRes').textContent = 'No result yet. Enter a message to begin.';
+  $('aiResultPanel').classList.add('hidden');
+}
+
+async function loadStats() {
+  try {
+    const response = await fetch('/api/stats');
+    if (!response.ok) throw new Error('Stats request failed');
+    const data = await response.json();
+    $('s-total').textContent = data.total;
+    $('s-phish').textContent = data.phishing;
+    $('s-analyzed').textContent = data.analyzed;
+    const entries = Object.entries(data.counts);
+    $('s-counts').textContent = entries.length ? entries.map(([name, count]) => name + ': ' + count).join(' · ') : 'No operations yet.';
+  } catch (error) {
+    $('s-counts').textContent = 'Statistics are unavailable while the server is offline.';
+  }
+}
+
+async function loadHistory() {
+  const body = $('hbody');
+  body.textContent = '';
+  try {
+    const response = await fetch('/api/history');
+    if (!response.ok) throw new Error('History request failed');
+    const rows = await response.json();
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="3" class="empty-row">No operations recorded yet.</td></tr>';
+      return;
+    }
+    rows.forEach(item => {
+      const row = document.createElement('tr');
+      [item.action, item.algo, item.time].forEach((value, index) => {
+        const cell = document.createElement('td');
+        if (index === 0) {
+          cell.textContent = value.charAt(0).toUpperCase() + value.slice(1);
+          cell.appendChild(document.createTextNode(' '));
+          const status = document.createElement('span');
+          status.className = 'history-status status-' + String(item.status).toLowerCase();
+          status.textContent = item.status;
+          cell.appendChild(status);
+        } else {
+          const methods = {caesar: 'Caesar', aes: 'AES-GCM', playfair: 'Playfair', vigenere: 'Vigenère', rsa: 'RSA-OAEP', sha: 'SHA-256'};
+          cell.textContent = index === 1 ? (methods[value] || value) : value;
+        }
+        row.appendChild(cell);
+      });
+      body.appendChild(row);
+    });
+  } catch (error) {
+    body.innerHTML = '<tr><td colspan="3" class="empty-row">History is unavailable while the server is offline.</td></tr>';
+  }
+}
+
+async function clearOperationHistory() {
+  if (!window.confirm('Clear all operation history for this server session?')) return;
+  const button = $('clearHistory');
+  const status = $('historyClearStatus');
+  button.disabled = true;
+  status.textContent = 'Clearing...';
+  try {
+    const response = await fetch('/api/history', {method: 'DELETE'});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'The history could not be cleared.');
+    status.textContent = 'History cleared.';
+    await Promise.all([loadHistory(), loadStats()]);
+  } catch (error) {
+    status.textContent = 'Error: ' + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+$('exportReport').addEventListener('click', () => {
+  window.location.href = '/api/history/export';
+});
+
+document.querySelectorAll('.quiz-answer').forEach(button => {
+  button.addEventListener('click', () => {
+    const correct = button.dataset.answer === 'correct';
+    $('quizStatus').textContent = correct
+      ? 'Correct. Use official channels and never share passwords or verification codes.'
+      : 'Not quite. Never share a password in response to an unexpected prize or security request.';
+    $('quizStatus').classList.toggle('error-text', !correct);
+  });
+});
+
+setAlgo($('defaultAlgorithm').value);
+$('defaultAlgorithm').addEventListener('change', () => setAlgo($('defaultAlgorithm').value));
+$('b2').classList.add('hidden');
+$('decryptFile').classList.add('hidden');
+renderDemo();
+initializeAuth();
+</script>
+</body>
+</html>

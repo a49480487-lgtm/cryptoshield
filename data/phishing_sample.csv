@@ -1,0 +1,81 @@
+﻿text,label
+"URGENT: Your bank account has been suspended. Click here to verify your password now",1
+"Congratulations! You won a free iPhone. Claim your prize by entering your card details",1
+"Your PayPal account is locked. Confirm your identity immediately at this link",1
+"Security alert: unusual login detected. Verify your account or it will be closed",1
+"You have been selected for a $1000 gift card. Click the link to claim now",1
+"Dear customer, your package is held. Pay the delivery fee here to release it",1
+"Your Netflix payment failed. Update your billing information immediately",1
+"Final warning: your email password expires today. Click to keep your password",1
+"We noticed suspicious activity on your account. Login here to restore access",1
+"Claim your tax refund now. Enter your bank details to receive the money",1
+"Your Apple ID has been disabled. Verify your details to unlock it",1
+"Act now! Limited offer, send your credit card number to receive your reward",1
+"Your account will be deleted in 24 hours unless you confirm your password",1
+"Lottery winner! Send your personal information to collect your million dollars",1
+"Bank notice: confirm your PIN and card number to avoid account closure",1
+"Your Amazon order could not be processed. Update your payment method here",1
+"IT support: your mailbox is full. Enter your password to increase storage",1
+"You received a secret inheritance. Reply with your passport and bank account",1
+"Verify your social media account now or it will be permanently banned",1
+"Your salary bonus is waiting. Log in with your bank credentials to receive it",1
+"Hi team, the meeting is moved to 3 PM tomorrow in the main conference room",0
+"Please find attached the report for this month. Let me know if you have questions",0
+"Lunch on Friday? I was thinking of the new Italian place near the office",0
+"Reminder: the project deadline is next Tuesday. Please send your updates",0
+"Thanks for your help yesterday. I really appreciate it",0
+"Your order has been shipped and will arrive in three to five business days",0
+"The lecture notes for chapter four are uploaded to the course page",0
+"Happy birthday! Wishing you a wonderful day with family and friends",0
+"Can you review my pull request when you have time? Thanks",0
+"Dinner at my place on Saturday, bring anything you like to drink",0
+"The class schedule for next semester has been published on the university site",0
+"Here are the photos from our trip last weekend, hope you like them",0
+"Meeting notes: we agreed to finish the design phase by the end of the month",0
+"Your appointment is confirmed for Monday at 10 AM. See you then",0
+"I will be out of office next week. Contact Sara for anything urgent",0
+"Great job on the presentation today. The client was very happy",0
+"Don't forget to bring your laptop to the workshop tomorrow morning",0
+"The library will be closed on Friday for maintenance. Sorry for the inconvenience",0
+"Attached is the invoice for the services we discussed last week",0
+"Let's catch up this weekend, it has been a long time since we talked",0
+"URGENT: Your account is restricted. A message asks you to verify [SENSITIVE_INFO] through [UNTRUSTED_LINK].",1
+"A delivery notice claims a parcel is on hold and requests [PAYMENT_INFO] through an unverified link.",1
+"A security alert threatens account closure today unless the recipient submits [LOGIN_INFO] on a linked page.",1
+"A prize notification promises a reward but requests [PERSONAL_INFO] before it can be released.",1
+"A payroll message requests [BANK_INFO] through an unverified form to process an unexpected bonus.",1
+"A support notice claims storage is full and asks the recipient to provide [PASSWORD] through a link.",1
+"A renewal warning demands [PAYMENT_INFO] immediately using a link in the message.",1
+"A document-sharing alert asks the recipient to sign in through [UNTRUSTED_LINK] to view an unexpected file.",1
+"A benefits notice requests [IDENTITY_INFO] to release an unannounced payment.",1
+"A message impersonating a service warns of immediate suspension and requests [ACCOUNT_INFO].",1
+"An invoice notice asks for urgent payment to unfamiliar account details included in the message.",1
+"A tax-refund message promises money and requests [IDENTITY_INFO] through an unverified form.",1
+"A message claims suspicious activity and asks the recipient to send a one-time code to the sender.",1
+"A subscription warning threatens loss of access unless [PAYMENT_INFO] is submitted through a link.",1
+"A manager impersonation message requests an urgent transfer to newly supplied payment details.",1
+"An account-verification message asks for [PASSWORD] and [ONE_TIME_CODE] to prevent a stated penalty.",1
+"A job offer promises unusually high pay but asks for an upfront fee and [BANK_INFO].",1
+"A shared-file message says access expires soon and directs the recipient to [UNTRUSTED_LINK].",1
+"A charity appeal pressures the recipient to pay immediately through an unfamiliar payment method.",1
+"A message claims an account will be permanently deleted unless [PERSONAL_INFO] is submitted today.",1
+"The office kitchen will be closed for cleaning from 1 PM to 2 PM today.",0
+"I added the meeting agenda to our shared team folder for tomorrow's review.",0
+"Your library book is due next Wednesday; renew it through the library app if needed.",0
+"The project update is ready. Please add your comments before Friday's team meeting.",0
+"Thanks for confirming the appointment. The calendar invitation has been updated.",0
+"The monthly newsletter is available in the staff portal; no action is required.",0
+"Your parcel was delivered to the reception desk this afternoon.",0
+"The course registration period opens on Monday. Details are posted on the school website.",0
+"I will send the revised presentation after the design review this afternoon.",0
+"Your utility statement is ready in the official customer portal. The due date is listed there.",0
+"The team lunch reservation is confirmed for 12:30 on Thursday.",0
+"Please use the usual internal process if you need to update your payroll details.",0
+"The maintenance window is scheduled for Saturday from 9 AM to 11 AM.",0
+"I received the report and will share feedback during our next check-in.",0
+"The event organizers posted the updated schedule on the conference website.",0
+"Your appointment reminder is in the patient portal. Contact the clinic using its published number.",0
+"The package tracking status is available in the carrier's official app.",0
+"We have moved the training session to the larger room on the second floor.",0
+"The annual benefits overview is available on the company intranet for reference.",0
+"I have attached the notes from today's discussion for everyone on the project.",0
