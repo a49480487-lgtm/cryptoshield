@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+instance/
+*.sqlite3
+gemini_key.txt
+.env
+models/*.joblib
