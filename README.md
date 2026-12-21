@@ -1,4 +1,22 @@
-# CryptoShield
+<div align="center">
+
+# cryptoshield
+
+**A local web app: a working cryptography toolkit and a phishing-message analyser, in one place.**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+
+```console
+$ python main.py
+ * Running on http://127.0.0.1:5000
+```
+
+</div>
+
+---
 
 A local web application that puts a working cryptography toolkit and a phishing-message analyzer in one place. Built with Python and Flask, it runs entirely on your own machine.
 
